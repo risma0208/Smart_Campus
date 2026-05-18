@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Smart Campus - Risma Nurdiani</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="toast-container"></div>
+
+    <div id="splash">
+        <div class="splash-box">
+            <div class="logo-circle">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h2>SMART CAMPUS</h2>
+            <p>Welcome, Risma Nurdiani</p>
+            <div class="loader-dots">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-page" style="display:none;">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo-circle">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h2>Student Portal</h2>
+                <p>Silakan masuk menggunakan nama & NIM Anda</p>
+            </div>
+            <form id="form-login-app" onsubmit="handleLoginApp(event)">
+                <div class="login-input-group">
+                    <label><i class="fas fa-user"></i> Nama Lengkap</label>
+                    <input type="text" id="login-name" value="Risma Nurdiani" placeholder="Nama Anda" required>
+                </div>
+                <div class="login-input-group">
+                    <label><i class="fas fa-id-card"></i> NIM</label>
+                    <input type="text" id="login-nim" value="242302022" placeholder="NIM Anda" required>
+                </div>
+                <button type="submit" class="btn-login-submit">Masuk Aplikasi <i class="fas fa-sign-in-alt"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <div id="main-app" style="display:none;">
+        <header class="header">
+            <div class="user-profile">
+                <img src="https://github.com/risma0208.png" alt="Profile">
+                <div class="user-text">
+                    <span>Selamat Datang,</span>
+                    <h4>Risma Nurdiani</h4>
+                </div>
+            </div>
+            <div class="header-icons">
+                <div class="bell-container" id="bell-wrapper" onclick="toggleBellDropdown()">
+                    <i class="fas fa-bell" id="bell-icon"></i>
+                    <span class="bell-badge hidden" id="bell-badge-count">0</span>
+                    <div class="bell-dropdown hidden" id="bell-popup">
+                        <h5><i class="fas fa-envelope-open-text"></i> Kuliah Hari Ini</h5>
+                        <div id="bell-notif-list">Tidak ada jadwal kuliah hari ini.</div>
+                    </div>
+                </div>
+                <i class="fas fa-moon" id="dark-icon" onclick="toggleDarkMode()"></i>
+            </div>
+        </header>
+
+        <main class="content">
+            <section id="dashboard" class="page active">
+                <div class="quote-container">
+                    <div id="quote-loading" class="loading-bar"></div>
+                    <p id="quote-text">"Mengambil inspirasi untuk Risma..."</p>
+                    <small id="quote-author"></small>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card card-purple">
+                        <i class="fas fa-book-open"></i>
+                        <h3 id="count-jadwal">0</h3>
+                        <p>Matakuliah</p>
+                    </div>
+                    <div class="stat-card card-lavender">
+                        <i class="fas fa-tasks"></i>
+                        <h3 id="count-misi">0</h3>
+                        <p>Misi Aktif</p>
+                    </div>
+                </div>
+
+                <div class="info-banner">
+                    <i class="fas fa-star"></i>
+                    <div class="banner-text">
+                        <h5>Info Kampus</h5>
+                        <p>Semangat terus kuliahnya ya, Risma! Jangan lupa cek misi hari ini.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="jadwal" class="page">
+                <h3 class="title-page"><i class="fas fa-calendar-check" style="margin-right:10px;"></i>Agenda Perkuliahan</h3>
+                <div class="glass-card form-themed-bg">
+                    <input type="text" id="j-matkul" placeholder="Nama Mata Kuliah">
+                    <div class="input-group">
+                        <select id="j-hari">
+                            <option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option><option>Sabtu</option><option>Minggu</option>
+                        </select>
+                        <input type="text" id="j-jam" placeholder="Jam (08:00)">
+                    </div>
+                    <input type="text" id="j-ruang" placeholder="Ruang Kelas / Lab">
+                    <button class="btn-main" onclick="simpanJadwal()">Simpan Agenda</button>
+                </div>
+                <div id="list-jadwal" class="list-container"></div>
+            </section>
+
+            <section id="tugas" class="page">
+                <h3 class="title-page"><i class="fas fa-edit" style="margin-right:10px;"></i>Daftar Misi</h3>
+                <div class="task-input-bar">
+                    <input type="text" id="misi-input" placeholder="Tulis misi baru Risma...">
+                    <button onclick="simpanMisi()"><i class="fas fa-paper-plane"></i></button>
+                </div>
+                <div id="list-misi" class="list-container"></div>
+            </section>
+
+            <section id="profil" class="page">
+                <div class="profile-card-center">
+                    <div class="img-wrapper-center">
+                        <img src="https://github.com/risma0208.png" alt="Profile">
+                    </div>
+                    <h2>Risma Nurdiani</h2>
+                    <span class="badge-nim">NIM: 242302022</span>
+                    
+                    <div class="profile-info-list">
+                        <div class="info-item"><i class="fas fa-university"></i>Universitas Ma'soem</div>
+                        <div class="info-item"><i class="fas fa-laptop-code"></i> D3 Komputerisasi Akuntansi</div>
+                        <div class="info-item"><i class="fas fa-map-marker-alt"></i> Jatinangor, Indonesia</div>
+                    </div>
+                    
+                    <button class="btn-logout" onclick="resetData()">Hapus Semua Data</button>
+                </div>
+            </section>
+        </main>
+
+        <nav class="nav-bar">
+            <div class="nav-btn active" data-target="dashboard" onclick="changePage(this)"><i class="fas fa-home"></i><span>Beranda</span></div>
+            <div class="nav-btn" data-target="jadwal" onclick="changePage(this)"><i class="fas fa-calendar-alt"></i><span>Jadwal</span></div>
+            <div class="nav-btn" data-target="tugas" onclick="changePage(this)"><i class="fas fa-check-circle"></i><span>Misi</span></div>
+            <div class="nav-btn" data-target="profil" onclick="changePage(this)"><i class="fas fa-user-circle"></i><span>Profil</span></div>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
